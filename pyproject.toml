@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clipnest"
+version = "0.1.0"
+description = "macOS 剪贴板管家：记录、全文搜索、pin 常用片段、自动跳过密码 🔐"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["clipboard", "clipboard-manager", "sqlite", "fts5", "cli", "macos"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+clipnest = "clipnest.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/clipnest"
+Repository = "https://github.com/AAAAyano206/clipnest"
+Issues = "https://github.com/AAAAyano206/clipnest/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["clipnest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
