@@ -1,5 +1,8 @@
 # clipnest 🔐
 
+
+[![test](https://github.com/AAAAyano206/clipnest/actions/workflows/test.yml/badge.svg)](https://github.com/AAAAyano206/clipnest/actions/workflows/test.yml)
+[![release](https://github.com/AAAAyano206/clipnest/actions/workflows/release.yml/badge.svg)](https://github.com/AAAAyano206/clipnest/actions/workflows/release.yml)
 macOS 的剪贴板管家：后台把复制过的文字收进一只 SQLite 窝里，全文搜索（中文也能搜）、收藏常用片段、图片自动落盘，密码类内容自动跳过。
 
 ```
@@ -20,6 +23,14 @@ $ clipnest search 番茄
 - **图片也收**：装了 [`pngpaste`](https://github.com/jcsalterego/pngpaste)（`brew install pngpaste`）就能把剪贴板里的图片存进 `~/.clipnest/blobs/`。
 - **TUI**：`↑↓` 选、`/` 搜、`Enter` 放回剪贴板、`p` 收藏、`d` 删除。
 - 纯标准库，Python 3.9+，数据只在本机。
+
+## 用法
+
+```bash
+clipnest watch            # 后台记录剪贴板（或装 launchd 常驻）
+clipnest search 发票      # 中英文全文搜索
+clipnest list --pinned    # 只看收藏
+```
 
 ## 安装
 
